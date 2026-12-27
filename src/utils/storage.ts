@@ -4,7 +4,7 @@ import { MenuItem, Order, RestaurantSettings } from '../types';
 const KEYS = {
   MENU: 'dc_menu_v1',
   ORDERS: 'dc_orders_v1',
-  SETTINGS: 'dc_settings_v1',
+  SETTINGS: 'dc_settings_v2',
 };
 
 export function loadMenu(): MenuItem[] {

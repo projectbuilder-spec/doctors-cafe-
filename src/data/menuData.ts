@@ -2,8 +2,8 @@ import { MenuItem, Order, RestaurantSettings } from '../types';
 
 export const DEFAULT_SETTINGS: RestaurantSettings = {
   isOpen: true,
-  phone: '+91 90364 37517',
-  whatsappNumber: '919036437517',
+  phone: '+91 90367 87606',
+  whatsappNumber: '919036787606',
   upiId: 'mpsdoctorscafe@upi',
   deliveryFee: 25,
   freeDeliveryAbove: 499,
