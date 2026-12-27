@@ -69,6 +69,45 @@ export function App() {
     'paymentMethod' | 'paymentStatus' | 'transactionId' | 'status'
   > | null>(null);
   const [waSuccessOrder, setWaSuccessOrder] = useState<Order | null>(null);
+  const [lightboxPhoto, setLightboxPhoto] = useState<{
+    src: string;
+    title: string;
+    subtitle: string;
+  } | null>(null);
+
+  const SPACE_PHOTOS = [
+    {
+      src: '/images/space-thali.jpg',
+      title: 'Authentic North Indian Thali',
+      subtitle: 'Freshly served at our table with phulkas, curries, dal & rice',
+      featured: true,
+    },
+    {
+      src: '/images/space-dining-1.jpg',
+      title: 'Forest-Green Booth Seating',
+      subtitle: 'Comfortable family booths & marble-top dining tables',
+    },
+    {
+      src: '/images/space-dining-2.jpg',
+      title: 'Warm Ambient Dining Hall',
+      subtitle: 'Pendant lighting & indoor greenery walls',
+    },
+    {
+      src: '/images/space-floral.jpg',
+      title: 'Floral Welcome Arch',
+      subtitle: 'Bright, welcoming atmosphere for family & friends',
+    },
+    {
+      src: '/images/space-decor.jpg',
+      title: 'Botanical Ceiling & Lights',
+      subtitle: 'Modern architectural lighting & lush greenery accents',
+    },
+    {
+      src: '/images/space-exterior.jpg',
+      title: 'Our Storefront on RMR Road',
+      subtitle: 'Opposite Bharat Diagnostic Centre, Durgigudi, Shivamogga',
+    },
+  ];
 
   useEffect(() => {
     saveMenu(menu);
@@ -213,8 +252,12 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-[#E6DCC8] bg-[#FAF6EE]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#163024] font-display text-lg font-bold text-[#C59B48] shadow-xs">
-              DC
+            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-[#C59B48] bg-white shadow-sm">
+              <img
+                src="/images/logo.png"
+                alt="MP's Doctors Cafe & Restaurant Logo"
+                className="h-full w-full scale-110 object-cover"
+              />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -302,9 +345,18 @@ export function App() {
               <span>100% Pure Vegetarian</span>
             </div>
 
-            <h1 className="mt-4 text-4xl leading-tight font-bold text-white sm:text-5xl">
-              MP&apos;s Doctors Cafe &amp; Restaurant
-            </h1>
+            <div className="mt-4 flex items-center gap-4">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#C59B48] bg-white shadow-lg sm:h-20 sm:w-20">
+                <img
+                  src="/images/logo.png"
+                  alt="MP's Doctors Cafe Logo"
+                  className="h-full w-full scale-110 object-cover"
+                />
+              </div>
+              <h1 className="text-4xl leading-tight font-bold text-white sm:text-5xl">
+                MP&apos;s Doctors Cafe &amp; Restaurant
+              </h1>
+            </div>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D6CFC0] sm:text-base">
               Shivamogga&apos;s multi-cuisine vegetarian destination — from rich North
               Indian Paneer curries, Tandoori platters, and Dum Biryanis to South
@@ -455,6 +507,49 @@ export function App() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Our Space Gallery Section */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6DCC8] pb-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#8C6A24]">
+              Dine With Us in Shivamogga
+            </p>
+            <h2 className="mt-0.5 text-3xl font-bold text-[#163024] sm:text-4xl">
+              Our Space &amp; Dining Experience
+            </h2>
+          </div>
+          <p className="text-xs text-[#5A554A]">
+            Click any photo to view full size • RMR Road, Durgigudi
+          </p>
+        </div>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SPACE_PHOTOS.map((photo) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => setLightboxPhoto(photo)}
+              className="group relative overflow-hidden rounded-2xl border border-[#E6DCC8] bg-white text-left shadow-xs transition hover:border-[#C59B48] hover:shadow-md"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden bg-[#EFE7D6]">
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-3.5">
+                <p className="font-sans text-sm font-bold text-[#163024]">
+                  {photo.title}
+                </p>
+                <p className="mt-0.5 text-xs text-[#5A554A]">{photo.subtitle}</p>
+              </div>
+            </button>
+          ))}
         </div>
       </section>
 
@@ -639,10 +734,19 @@ export function App() {
       <footer className="mt-16 border-t border-[#E6DCC8] bg-[#163024] text-[#FAF6EE]">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
           <div>
-            <h3 className="text-2xl font-bold text-white">
-              MP&apos;s Doctors Cafe &amp; Restaurant
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#D6CFC0]">
+            <div className="flex items-center gap-3">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-[#C59B48] bg-white shadow-sm">
+                <img
+                  src="/images/logo.png"
+                  alt="MP's Doctors Cafe Logo"
+                  className="h-full w-full scale-110 object-cover"
+                />
+              </div>
+              <h3 className="text-2xl font-bold text-white">
+                MP&apos;s Doctors Cafe &amp; Restaurant
+              </h3>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-[#D6CFC0]">
               Authentic North Indian, South Indian &amp; Indo-Chinese vegetarian
               dining in the heart of Shivamogga.
             </p>
@@ -792,6 +896,37 @@ export function App() {
             >
               Done
             </button>
+          </div>
+        </div>
+      )}
+
+      {lightboxPhoto && (
+        <div
+          onClick={() => setLightboxPhoto(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl overflow-hidden rounded-2xl border border-[#C59B48]/40 bg-[#163024] shadow-2xl"
+          >
+            <img
+              src={lightboxPhoto.src}
+              alt={lightboxPhoto.title}
+              className="max-h-[75vh] w-full object-contain bg-black"
+            />
+            <div className="flex items-center justify-between px-5 py-3.5 text-white">
+              <div>
+                <p className="font-display text-xl font-bold">{lightboxPhoto.title}</p>
+                <p className="text-xs text-[#D6CFC0]">{lightboxPhoto.subtitle}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxPhoto(null)}
+                className="rounded-xl bg-[#C59B48] px-4 py-1.5 text-xs font-bold text-[#163024]"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
